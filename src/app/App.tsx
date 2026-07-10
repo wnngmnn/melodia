@@ -912,6 +912,7 @@ function applyTheme(t: AppTheme) {
   for (const [k, v] of Object.entries(vars)) {
     root.style.setProperty(k, v);
   }
+  root.setAttribute("data-mode", dark ? "dark" : "light");
   applyLayoutTheme(t.layoutTheme ?? "default");
   applyCustomThemeConfig(t.custom ?? DEFAULT_CUSTOM_CONFIG, t.accent);
 
@@ -5555,7 +5556,7 @@ function SettingsView({ projects, setProjects, showToast, player, setPlayer, aud
   );
 }
 
-// ── FullscreenPlayer ──────────────────────────────────────────────────────
+// ── FullscreenPlayer ────────────────────────────────────────────────��─────
 
 interface FullscreenSharedProps {
   project: Project;
