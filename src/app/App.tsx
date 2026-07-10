@@ -1235,7 +1235,13 @@ export default function App() {
   }, []);
 
   const nav = (hash: string) => {
-    window.location.hash = hash;
+    if (hash === "/" || hash === "" || hash === "#") {
+      // Clear the hash without producing an invalid "#/" fragment
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      setRoute(parseRoute());
+    } else {
+      window.location.hash = hash;
+    }
     setSidebarTab("home");
   };
 
@@ -1284,7 +1290,7 @@ export default function App() {
           {/* Logo + collapse */}
           <div className="flex items-center justify-between px-4 pt-5 pb-3">
             <button
-              onClick={() => { setSidebarTab("home"); window.location.hash = "/"; }}
+              onClick={() => nav("/")}
               className="text-foreground hover:text-primary transition-colors"
               title="Home"
             >
@@ -1305,7 +1311,7 @@ export default function App() {
               icon={<Home size={16} />}
               label="Home"
               active={sidebarTab === "home"}
-              onClick={() => { setSidebarTab("home"); window.location.hash = "/"; }}
+              onClick={() => nav("/")}
             />
             <SidebarItem
               icon={<Library size={16} />}
@@ -2806,7 +2812,7 @@ function EditProjectForm({ project, onSave, onCancel }: { project: Project; onSa
   );
 }
 
-// ── ShareView ──────────────────────────────────────────────────────────────
+// ── ShareView ──────────────────────────────────���───────────────────────────
 
 function ShareView({ projects, player, playTrack, nav, projectId }: SharedProps & { projectId: string }) {
   const project = projects.find(p => p.id === projectId) ?? null;
