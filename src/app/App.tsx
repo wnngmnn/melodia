@@ -470,258 +470,209 @@ const LAYOUT_THEME_CSS: Record<LayoutTheme, string> = {
 
   classic: `
     /* ══════════════════════════════════════════════════════════════
-       WINDOWS XP + PS3 + PS VITA
+       WINDOWS XP LUNA + WEB 2.0 — authentic early-2000s desktop
+       (forced light palette so the whole app reads like a Y2K website)
     ══════════════════════════════════════════════════════════════ */
 
-    /* ── Core color system override ── */
+    /* ── Core color system: forced with !important so every semantic
+          token adopts the light Luna palette regardless of dark/light mode ── */
     :root {
-      --radius: 4px;
-      --background: #06060e;
-      --foreground: #e8eaf0;
-      --card: #0e0e1e;
-      --card-foreground: #e8eaf0;
-      --popover: #0a0a18;
-      --popover-foreground: #e8eaf0;
-      --primary: #1a6cd8;
-      --primary-foreground: #ffffff;
-      --secondary: #14142a;
-      --secondary-foreground: #a0b4d8;
-      --muted: #0c0c1e;
-      --muted-foreground: rgba(160,180,220,0.6);
-      --border: rgba(60,100,200,0.22);
-      --input-background: #0a0a1a;
-      --sidebar: #09091a;
-      --sidebar-foreground: #e8eaf0;
-      --sidebar-accent: #121228;
-      --sidebar-accent-foreground: #a0b4d8;
-      --sidebar-border: rgba(60,100,200,0.15);
-      --switch-background: #1a1a38;
-      --destructive: #cc2244;
-      --destructive-foreground: #fff;
+      --radius: 3px !important;
+      --background: #7ba0dd !important;
+      --foreground: #0b1220 !important;
+      --card: #ffffff !important;
+      --card-foreground: #0b1220 !important;
+      --popover: #f4f1e4 !important;
+      --popover-foreground: #0b1220 !important;
+      --primary: #2c5fb8 !important;
+      --primary-foreground: #ffffff !important;
+      --secondary: #dbe6fb !important;
+      --secondary-foreground: #0e2f63 !important;
+      --muted: #e8eef9 !important;
+      --muted-foreground: #4a5a76 !important;
+      --border: #9db4d9 !important;
+      --input-background: #ffffff !important;
+      --sidebar: #eaf1fd !important;
+      --sidebar-foreground: #0e2f63 !important;
+      --sidebar-accent: #cfe0fb !important;
+      --sidebar-accent-foreground: #0a3a8a !important;
+      --sidebar-border: #a9c2e8 !important;
+      --switch-background: #b3c6e4 !important;
+      --destructive: #c62828 !important;
+      --destructive-foreground: #ffffff !important;
+      --ring: rgba(44,95,184,0.5) !important;
     }
 
     /* ── Global font: era-accurate ── */
     *, *::before, *::after {
-      font-family: 'Segoe UI', Tahoma, 'MS Sans Serif', system-ui, sans-serif !important;
+      font-family: Tahoma, 'Segoe UI', Verdana, 'MS Sans Serif', system-ui, sans-serif !important;
     }
 
-    /* ── Era-accurate animations ── */
+    /* ── Animations ── */
     @keyframes xpWindowOpen {
-      0% { opacity: 0; transform: scale(0.92) translateY(4px); }
-      60% { transform: scale(1.02) translateY(-1px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      0% { opacity: 0; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1); }
     }
-    @keyframes ps3Wave {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes xpGlow {
-      0%,100% { box-shadow: 0 0 8px rgba(30,110,220,0.4); }
-      50%      { box-shadow: 0 0 18px rgba(30,110,220,0.7); }
-    }
-    @keyframes vistaSlideIn {
-      from { opacity: 0; transform: translateX(16px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes ps3Scan {
-      from { transform: translateY(-100%) skewY(-2deg); opacity: 0.4; }
-      to   { transform: translateY(110vh) skewY(-2deg); opacity: 0; }
+    @keyframes lunaGloss {
+      0%,100% { opacity: 0.85; }
+      50% { opacity: 1; }
     }
 
-    /* ── Background: PS3 deep space + subtle wave ── */
+    /* ── Desktop background: Luna "Bliss" blue sky gradient ── */
     .bg-background {
-      background: #06060e !important;
-      background-image:
-        radial-gradient(ellipse at 20% 80%, rgba(10,40,160,0.18) 0%, transparent 55%),
-        radial-gradient(ellipse at 80% 20%, rgba(20,60,180,0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 50%, rgba(5,15,80,0.3) 0%, transparent 70%) !important;
+      background: #7ba0dd !important;
+      background-image: linear-gradient(180deg, #b7d1f4 0%, #8aaee6 42%, #6187ce 100%) !important;
     }
 
-    /* ── Cards: PS Vita / PS3 dark glass panels ── */
+    /* ── Cards: glossy white Web 2.0 / XP panels with 3D bevel ── */
     .bg-card {
-      background: linear-gradient(135deg, rgba(16,16,38,0.95) 0%, rgba(10,10,28,0.98) 100%) !important;
-      border: 1px solid rgba(60,100,200,0.18) !important;
-      border-top: 1px solid rgba(80,130,240,0.25) !important;
-      box-shadow:
-        0 6px 24px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(80,140,255,0.1),
-        inset 0 0 0 1px rgba(255,255,255,0.03) !important;
-      animation: xpWindowOpen 0.2s ease-out !important;
+      background: linear-gradient(180deg, #ffffff 0%, #eef3fc 100%) !important;
+      border: 1px solid #8ba7d4 !important;
+      border-top-color: #ffffff !important;
+      border-left-color: #e2ebf9 !important;
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 7px rgba(20,50,110,0.22) !important;
+      animation: xpWindowOpen 0.14s ease-out !important;
     }
 
-    /* ── Popover: deep modal like XP dialog ── */
+    /* ── Popover: XP dialog (beige) ── */
     .bg-popover, [class*="bg-popover"] {
-      background: linear-gradient(180deg, #0c0c22 0%, #080818 100%) !important;
-      border: 2px solid rgba(60,110,220,0.35) !important;
-      border-top: 3px solid #1a6cd8 !important;
-      box-shadow: 0 16px 48px rgba(0,0,0,0.8), 0 0 0 1px rgba(80,140,255,0.1) !important;
+      background: linear-gradient(180deg, #fbfbf3 0%, #ece9d8 100%) !important;
+      border: 1px solid #7f9db0 !important;
+      border-top: 3px solid #2c5fb8 !important;
+      box-shadow: 0 14px 44px rgba(10,30,80,0.4) !important;
+      color: #0b1220 !important;
     }
 
-    /* ── Sidebar: XP Task Panel with Luna gradient ── */
+    /* ── Sidebar: XP task pane light-blue gradient ── */
     .bg-sidebar {
-      background: linear-gradient(180deg, #0d0d24 0%, #080818 100%) !important;
-      border-right: 1px solid rgba(60,100,200,0.2) !important;
-      box-shadow: 3px 0 16px rgba(0,0,0,0.5) !important;
-      position: relative !important;
-      overflow: hidden !important;
-    }
-    /* Subtle blue accent line on sidebar right edge */
-    .bg-sidebar::after {
-      content: '';
-      position: absolute; top: 0; right: 0; bottom: 0; width: 1px;
-      background: linear-gradient(180deg,
-        transparent 0%,
-        rgba(40,100,255,0.6) 30%,
-        rgba(30,80,220,0.4) 70%,
-        transparent 100%
-      );
+      background: linear-gradient(180deg, #f4f9ff 0%, #d5e4fb 55%, #bcd2f6 100%) !important;
+      border-right: 1px solid #7f9fd0 !important;
+      box-shadow: inset -1px 0 0 rgba(255,255,255,0.65) !important;
     }
 
-    /* ── Active sidebar item: XP selection highlight ── */
+    /* ── Active sidebar item: XP glossy selection ── */
     .bg-primary\/15 {
-      background: linear-gradient(90deg,
-        rgba(26,108,216,0.25) 0%,
-        rgba(26,108,216,0.1) 100%
-      ) !important;
-      border-left: 3px solid #1a6cd8 !important;
-      box-shadow: inset 0 0 20px rgba(26,108,216,0.1) !important;
-      animation: xpGlow 2.5s ease-in-out infinite !important;
+      background: linear-gradient(180deg, #4a8bef 0%, #2c5fb8 100%) !important;
+      border: 1px solid #1a4a9e !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45) !important;
+      border-radius: 3px !important;
     }
+    .bg-primary\/15, .bg-primary\/15 * { color: #ffffff !important; }
 
-    /* ── Sticky headers: XP Luna title bar ── */
+    /* ── Sticky headers: XP Luna glossy title bar ── */
     .sticky {
-      background: linear-gradient(180deg,
-        #3a7ae8 0%,
-        #1e64d0 30%,
-        #1255b8 65%,
-        #0e4aa8 100%
-      ) !important;
-      border-bottom: 2px solid #0a3a8a !important;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.6), 0 1px 0 rgba(100,160,255,0.25) !important;
+      background: linear-gradient(180deg, #5a9bf0 0%, #2f74dc 10%, #2360c8 52%, #1a4fb0 92%, #2a66c8 100%) !important;
+      border-bottom: 1px solid #10358a !important;
+      box-shadow: 0 2px 6px rgba(10,30,80,0.35), inset 0 1px 0 rgba(255,255,255,0.5) !important;
       position: relative !important;
     }
-    /* XP window scan line shimmer on header */
     .sticky::before {
       content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 40%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 100%);
+      position: absolute; top: 0; left: 0; right: 0; height: 45%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 100%);
       pointer-events: none;
     }
-    /* Recolor header text to white */
-    .sticky h1, .sticky p.text-xs, .sticky .text-muted-foreground { color: rgba(255,255,255,0.9) !important; }
-    .sticky button { color: rgba(255,255,255,0.8) !important; }
+    .sticky h1, .sticky h2, .sticky p, .sticky p.text-xs, .sticky .text-muted-foreground, .sticky .text-primary { color: #ffffff !important; text-shadow: 0 1px 1px rgba(0,20,60,0.5) !important; }
+    .sticky button { color: #ffffff !important; }
 
-    /* ── Primary buttons: XP Luna glossy blue ── */
+    /* ── Primary buttons: XP Luna / aqua glossy blue ── */
     .bg-primary:not([class*="bg-primary/"]):not(.text-primary) {
-      background: linear-gradient(180deg,
-        #5a9ef0 0%,
-        #2878e0 35%,
-        #1260c8 65%,
-        #0e54b0 100%
-      ) !important;
-      border: 1px solid #0a48a0 !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.45),
-        inset 0 -1px 0 rgba(0,0,0,0.25),
-        0 3px 8px rgba(0,0,0,0.5),
-        0 1px 2px rgba(10,80,200,0.4) !important;
+      background: linear-gradient(180deg, #eaf3ff 0%, #9cc4f5 8%, #4a8bef 50%, #2c5fb8 51%, #1f4fa4 92%, #3f79d8 100%) !important;
+      border: 1px solid #1a4a9e !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 1px 3px rgba(10,40,100,0.4) !important;
       color: #ffffff !important;
-      font-weight: 600 !important;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.5) !important;
+      font-weight: 700 !important;
+      text-shadow: 0 1px 1px rgba(0,20,60,0.55) !important;
       border-radius: 4px !important;
       letter-spacing: 0.01em !important;
     }
     .bg-primary:not([class*="bg-primary/"]):not(.text-primary):hover {
-      background: linear-gradient(180deg,
-        #6aaef8 0%,
-        #3888f0 35%,
-        #2070d8 65%,
-        #1860c0 100%
-      ) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.5),
-        0 4px 12px rgba(10,80,220,0.5) !important;
+      background: linear-gradient(180deg, #f4f9ff 0%, #b1d3f8 8%, #5f9bf3 50%, #3670cc 51%, #285fb8 92%, #5089e0 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 2px 6px rgba(20,80,200,0.45) !important;
     }
     .bg-primary:not([class*="bg-primary/"]):not(.text-primary):active {
-      background: linear-gradient(0deg,
-        #5a9ef0 0%,
-        #1260c8 50%,
-        #0e54b0 100%
-      ) !important;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.4) !important;
+      background: linear-gradient(180deg, #2c5fb8 0%, #4a8bef 100%) !important;
+      box-shadow: inset 0 2px 4px rgba(0,20,70,0.4) !important;
       transform: translateY(1px) !important;
     }
 
-    /* ── Secondary surfaces ── */
-    .bg-secondary { background: rgba(16,18,40,0.7) !important; border: 1px solid rgba(60,100,200,0.12) !important; }
-    .bg-muted { background: rgba(10,12,28,0.6) !important; }
+    /* ── Secondary surfaces: inset light-blue fields with bevel ── */
+    .bg-secondary {
+      background: linear-gradient(180deg, #eef4fe 0%, #dbe6fb 100%) !important;
+      border: 1px solid #9db4d9 !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8) !important;
+    }
+    .bg-muted { background: #e8eef9 !important; }
 
     /* ── Borders ── */
-    .border-border, .divide-border>*+* { border-color: rgba(60,100,200,0.2) !important; }
+    .border-border, .divide-border>*+* { border-color: #9db4d9 !important; }
 
-    /* ── Active track rows ── */
+    /* ── Active track rows: XP highlight ── */
     .bg-primary\/8, .bg-primary\/10 {
-      background: rgba(26,108,216,0.1) !important;
-      border-left: 2px solid rgba(26,108,216,0.5) !important;
+      background: linear-gradient(180deg, #dcebff 0%, #c6ddfb 100%) !important;
+      border-left: 3px solid #2c5fb8 !important;
     }
 
     /* ── Typography ── */
-    .text-primary { color: #4a9aff !important; }
-    .text-muted-foreground { color: rgba(160,180,220,0.65) !important; }
-    h1, h2 { color: #e8eaf0 !important; font-weight: 700 !important; }
-    .tracking-widest, .uppercase.text-xs { color: rgba(100,150,255,0.7) !important; letter-spacing: 0.16em !important; }
+    .text-primary { color: #1a4fb0 !important; }
+    .text-muted-foreground { color: #4a5a76 !important; }
+    h1, h2 { color: #0b1220 !important; font-weight: 700 !important; }
+    .tracking-widest, .uppercase.text-xs { color: #1a4fb0 !important; letter-spacing: 0.12em !important; }
 
-    /* ── Inputs: XP inset field ── */
+    /* ── Inputs: XP sunken white field ── */
     input:not([type=range]):not([type=color]):not([type=file]) {
-      background: rgba(4,6,20,0.9) !important;
-      border: 1px solid rgba(60,100,200,0.3) !important;
-      border-top-color: rgba(40,80,180,0.5) !important;
-      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.4) !important;
-      color: #e8eaf0 !important;
+      background: #ffffff !important;
+      border: 1px solid #7f9db0 !important;
+      border-top-color: #56728a !important;
+      border-left-color: #56728a !important;
+      box-shadow: inset 1px 1px 2px rgba(0,0,0,0.15) !important;
+      color: #0b1220 !important;
+      border-radius: 2px !important;
     }
     input:not([type=range]):not([type=color]):not([type=file]):focus {
-      border-color: #1a6cd8 !important;
-      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.4), 0 0 0 2px rgba(26,108,216,0.25) !important;
+      border-color: #2c5fb8 !important;
+      box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1), 0 0 0 2px rgba(44,95,184,0.3) !important;
     }
+    input::placeholder { color: #8a97ac !important; }
 
     /* ── Shadows ── */
-    .shadow-md, .shadow-lg { box-shadow: 0 6px 24px rgba(0,0,0,0.6), 0 1px 0 rgba(80,140,255,0.08) !important; }
-    .shadow-xl, .shadow-2xl { box-shadow: 0 12px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(60,100,200,0.1) !important; }
+    .shadow-md, .shadow-lg { box-shadow: 0 3px 10px rgba(20,50,110,0.25) !important; }
+    .shadow-xl, .shadow-2xl { box-shadow: 0 12px 36px rgba(10,30,80,0.4) !important; }
 
     /* ── Hover states ── */
-    .hover\\:bg-card:hover { background: rgba(16,20,44,0.95) !important; border-color: rgba(60,110,220,0.3) !important; }
-    .hover\\:bg-secondary:hover { background: rgba(20,22,50,0.8) !important; }
-    .group:hover .bg-card { border-color: rgba(60,110,220,0.3) !important; box-shadow: 0 8px 28px rgba(0,0,0,0.65), inset 0 1px 0 rgba(80,140,255,0.12) !important; }
+    .hover\\:bg-card:hover { background: linear-gradient(180deg,#ffffff 0%,#e4eefb 100%) !important; border-color: #6f92cf !important; }
+    .hover\\:bg-secondary:hover { background: linear-gradient(180deg,#f6faff 0%,#dcebff 100%) !important; }
+    .group:hover .bg-card { border-color: #6f92cf !important; box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(20,60,140,0.3) !important; }
 
     /* ── Modals: XP dialog appearance ── */
     [class*="max-w-md"], [class*="max-w-sm"], [class*="max-w-lg"] {
-      border: 2px solid rgba(60,110,220,0.4) !important;
-      border-top: 3px solid #1a6cd8 !important;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.85), 0 0 0 1px rgba(80,140,255,0.08) !important;
-      animation: xpWindowOpen 0.18s ease-out !important;
+      border: 1px solid #7f9db0 !important;
+      border-top: 3px solid #2c5fb8 !important;
+      box-shadow: 0 24px 64px rgba(10,30,80,0.5) !important;
+      animation: xpWindowOpen 0.14s ease-out !important;
     }
 
-    /* ── Scrollbar: XP styled ── */
-    ::-webkit-scrollbar { width: 12px !important; }
-    ::-webkit-scrollbar-track { background: #080818 !important; border-left: 1px solid rgba(60,100,200,0.15) !important; }
+    /* ── Scrollbar: XP silver + blue ── */
+    ::-webkit-scrollbar { width: 16px !important; }
+    ::-webkit-scrollbar-track { background: #e6ecf6 !important; border-left: 1px solid #b7c6de !important; }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, #2060b8 0%, #3878d0 50%, #2060b8 100%) !important;
-      border: 1px solid #1050a0 !important;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25) !important;
+      background: linear-gradient(90deg, #cfe0fb 0%, #9dc0f2 50%, #6f9ee8 100%) !important;
+      border: 1px solid #6f92cf !important;
+      border-radius: 2px !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7) !important;
     }
-    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #2870c8 0%, #4888e0 50%, #2870c8 100%) !important; }
-    ::-webkit-scrollbar-button { height: 12px !important; background: #0e0e24 !important; border: 1px solid rgba(60,100,200,0.2) !important; }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #dcebff 0%, #aecdf6 50%, #7fabee 100%) !important; }
+    ::-webkit-scrollbar-button { height: 0 !important; }
 
-    /* ── Images ── */
-    img { box-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 0 0 1px rgba(60,100,200,0.12) !important; }
+    /* ── Images: thin silver frame ── */
+    img { box-shadow: 0 1px 4px rgba(20,50,110,0.25) !important; }
 
-    /* ── Rounded (keep era-accurate small radius) ── */
-    .rounded-md  { border-radius: 4px !important; }
-    .rounded-lg  { border-radius: 6px !important; }
-    .rounded-xl  { border-radius: 8px !important; }
-    .rounded-2xl { border-radius: 10px !important; }
-    .rounded-3xl { border-radius: 12px !important; }
+    /* ── Rounded (era-accurate small radius) ── */
+    .rounded-md  { border-radius: 3px !important; }
+    .rounded-lg  { border-radius: 4px !important; }
+    .rounded-xl  { border-radius: 5px !important; }
+    .rounded-2xl { border-radius: 6px !important; }
+    .rounded-3xl { border-radius: 8px !important; }
   `,
 
   unique: `
@@ -5843,182 +5794,178 @@ function FullscreenClassic(props: FullscreenSharedProps) {
   const { project, track, player, onTogglePlay, onSeek, onVolume, onPrev, onNext, onShuffle, onClose, accentColor, liked, toggleLike } = props;
   const hasCover = !!project.coverDataUrl;
   const progress = player.duration > 0 ? player.currentTime / player.duration : 0;
-  const BLUE = "#1a6cd8", LBLUE = "#4a9aff", DIM = "rgba(160,180,220,0.6)";
+  const BLUE = "#2c5fb8", LBLUE = "#4a8bef";
 
-  // XP Luna button style
+  // Silver Luna beveled button (Web 2.0 / WMP style)
   const xpBtn = (active?: boolean, danger?: boolean): React.CSSProperties => ({
     background: danger
-      ? "linear-gradient(180deg,#e05050 0%,#b03030 100%)"
+      ? "linear-gradient(180deg,#ff8a8a 0%,#e05050 50%,#c23030 100%)"
       : active
-        ? "linear-gradient(180deg,#5a9ef0 0%,#2878e0 40%,#1260c8 100%)"
-        : "linear-gradient(180deg,#2e3050 0%,#1e2040 100%)",
-    border: `1px solid ${danger ? "#803030" : active ? "#0a48a0" : "rgba(80,100,200,0.4)"}`,
-    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.2), 0 1px 3px rgba(0,0,0,0.6)",
-    color: "#fff",
+        ? "linear-gradient(180deg,#eaf3ff 0%,#9cc4f5 8%,#4a8bef 50%,#2c5fb8 51%,#1f4fa4 92%,#3f79d8 100%)"
+        : "linear-gradient(180deg,#ffffff 0%,#e6ebf3 45%,#d0d7e2 51%,#c2cbd9 100%)",
+    border: `1px solid ${danger ? "#a02828" : active ? "#1a4a9e" : "#8a97ac"}`,
+    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(20,40,90,0.3)",
+    color: active || danger ? "#fff" : "#28406a",
     cursor: "pointer",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    fontFamily: "'Segoe UI',Tahoma,system-ui,sans-serif",
-    fontWeight: 600,
+    fontFamily: "Tahoma,'Segoe UI',Verdana,sans-serif",
+    fontWeight: 700,
     letterSpacing: "0.01em",
+    textShadow: active || danger ? "0 1px 1px rgba(0,20,60,0.5)" : "none",
     transition: "all 0.1s ease",
   });
 
   return (
     <div className="fixed inset-0 z-[200] flex flex-col overflow-hidden"
-      style={{ background: "#06060e", fontFamily: "'Segoe UI',Tahoma,system-ui,sans-serif" }}>
+      style={{ background: "linear-gradient(180deg,#b7d1f4 0%,#8aaee6 45%,#6187ce 100%)", fontFamily: "Tahoma,'Segoe UI',Verdana,sans-serif", padding: 8 }}>
 
-      {/* Animated PS3 wave background */}
-      <div className="absolute inset-0 pointer-events-none" style={{
-        background: "radial-gradient(ellipse at 30% 70%, rgba(10,40,180,0.22) 0%, transparent 55%), radial-gradient(ellipse at 70% 30%, rgba(20,60,200,0.15) 0%, transparent 45%)",
-      }} />
-      {/* Scan line */}
-      <div className="absolute left-0 right-0 pointer-events-none" style={{
-        height: 120, background: "linear-gradient(transparent, rgba(26,108,216,0.06), transparent)",
-        animation: "ps3Scan 5s linear infinite", zIndex: 1,
-      }} />
       <style>{`
-        @keyframes ps3Scan { from { top: -120px; } to { top: 110%; } }
-        @keyframes xpGlowPulse { 0%,100%{box-shadow:0 0 12px rgba(26,108,216,0.5);} 50%{box-shadow:0 0 28px rgba(26,108,216,0.8), 0 0 48px rgba(26,108,216,0.3);} }
-        @keyframes eqPulse { 0%,100%{height:15%;} 50%{height:100%;} }
+        @keyframes xpGlossPulse { 0%,100%{box-shadow:0 4px 20px rgba(20,50,110,0.4), inset 0 1px 0 #fff;} 50%{box-shadow:0 6px 28px rgba(30,90,200,0.45), inset 0 1px 0 #fff;} }
       `}</style>
 
-      {/* XP-style title bar */}
-      <div className="shrink-0 flex items-center justify-between px-3 py-1.5 relative z-10"
-        style={{ background: "linear-gradient(180deg,#3a7ae8 0%,#1a60d0 40%,#1050b8 100%)", borderBottom: "2px solid #0a3a90", boxShadow: "0 3px 12px rgba(0,0,0,0.6)" }}>
-        <div className="flex items-center gap-2">
-          {/* XP traffic lights */}
-          {[["#e04040","#a02020"],["#e0a020","#a07010"],["#40c040","#208820"]].map(([bg,border],i) => (
-            <div key={i} style={{ width: 14, height: 14, borderRadius: 7, background: `radial-gradient(circle at 35% 35%, ${bg} 0%, ${border} 100%)`, border: `1px solid ${border}`, boxShadow: `inset 0 1px 0 rgba(255,255,255,0.4)` }} />
+      {/* WMP window frame */}
+      <div className="flex-1 flex flex-col overflow-hidden" style={{
+        border: "1px solid #10358a", borderRadius: 6,
+        background: "linear-gradient(180deg,#f4f7fc 0%,#e2e9f4 100%)",
+        boxShadow: "0 20px 60px rgba(10,30,80,0.5), inset 0 1px 0 rgba(255,255,255,0.8)",
+        minHeight: 0,
+      }}>
+
+        {/* XP Luna title bar */}
+        <div className="shrink-0 flex items-center justify-between px-2 relative"
+          style={{ height: 30, background: "linear-gradient(180deg,#5a9bf0 0%,#2f74dc 10%,#2360c8 52%,#1a4fb0 92%,#2a66c8 100%)", borderBottom: "1px solid #10358a", borderRadius: "5px 5px 0 0" }}>
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "45%", background: "linear-gradient(180deg,rgba(255,255,255,0.4),rgba(255,255,255,0.03))", borderRadius: "5px 5px 0 0", pointerEvents: "none" }} />
+          <div className="flex items-center gap-2 relative">
+            <Music size={15} style={{ color: "#fff", filter: "drop-shadow(0 1px 1px rgba(0,20,60,0.6))" }} />
+            <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", textShadow: "0 1px 2px rgba(0,20,60,0.6)" }}>
+              Melodia Media Player
+            </span>
+          </div>
+          <div className="flex items-center gap-1 relative">
+            {["\u2013","\u25A1"].map((s,i) => (
+              <button key={i} style={{ ...xpBtn(), width: 22, height: 20, fontSize: 11, borderRadius: 3 }}>{s}</button>
+            ))}
+            <button onClick={onClose} style={{ ...xpBtn(false, true), width: 22, height: 20, fontSize: 11, fontWeight: 900, borderRadius: 3 }}>{"\u2715"}</button>
+          </div>
+        </div>
+
+        {/* Menubar */}
+        <div className="shrink-0 flex items-center px-2 gap-0.5" style={{ height: 22, background: "linear-gradient(180deg,#f0f3f9 0%,#dde4ef 100%)", borderBottom: "1px solid #b7c6de" }}>
+          {["File", "View", "Play", "Tools", "Help"].map(m => (
+            <button key={m} style={{ fontSize: 11, color: "#1a2740", background: "transparent", border: "1px solid transparent", cursor: "pointer", padding: "1px 8px", borderRadius: 2, fontFamily: "inherit" }}
+              onMouseEnter={e => { e.currentTarget.style.background = "linear-gradient(180deg,#4a8bef,#2c5fb8)"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#1a4a9e"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#1a2740"; e.currentTarget.style.borderColor = "transparent"; }}>
+              {m}
+            </button>
           ))}
-          <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,0.6)", marginLeft: 4 }}>
-            Melodia — Now Playing
-          </span>
-        </div>
-        <div className="flex items-center gap-1">
-          {["—","□"].map((s,i) => (
-            <button key={i} style={{ ...xpBtn(), width: 20, height: 18, fontSize: 11 }}>{s}</button>
-          ))}
-          <button onClick={onClose} style={{ ...xpBtn(false, true), width: 20, height: 18, fontSize: 11, fontWeight: 900 }}>✕</button>
-        </div>
-      </div>
-
-      {/* Menubar */}
-      <div className="shrink-0 flex items-center px-3 gap-1 relative z-10" style={{ height: 24, background: "rgba(10,12,30,0.95)", borderBottom: "1px solid rgba(60,100,200,0.2)" }}>
-        {["Music", "View", "Controls", "Help"].map(m => (
-          <button key={m} style={{ fontSize: 11, color: DIM, background: "transparent", border: "none", cursor: "pointer", padding: "2px 8px", fontFamily: "inherit" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "rgba(26,108,216,0.3)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
-            {m}
-          </button>
-        ))}
-      </div>
-
-      {/* Main content area */}
-      <div className="flex-1 flex overflow-hidden relative z-10" style={{ minHeight: 0 }}>
-
-        {/* LEFT: Album art + EQ */}
-        <div className="flex flex-col items-center justify-center shrink-0 gap-4 px-8"
-          style={{ width: 300, borderRight: "1px solid rgba(60,100,200,0.15)", background: "rgba(6,6,18,0.5)" }}>
-          {/* Album art with XP inset frame */}
-          <div style={{
-            width: 220, height: 220, position: "relative",
-            border: "3px solid rgba(60,100,200,0.3)",
-            borderTop: "3px solid rgba(80,140,255,0.5)",
-            boxShadow: `0 0 32px rgba(26,108,216,0.3), inset 0 0 0 1px rgba(80,140,255,0.1), 0 8px 32px rgba(0,0,0,0.7)`,
-            animation: "xpGlowPulse 3s ease-in-out infinite",
-            overflow: "hidden",
-          }}>
-            {hasCover
-              ? <img src={project.coverDataUrl!} alt={project.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(10,14,40,0.9)" }}>
-                  <Music size={72} style={{ color: LBLUE, opacity: 0.4 }} />
-                </div>}
-            {/* Glossy sheen */}
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "45%", background: "linear-gradient(180deg,rgba(255,255,255,0.08) 0%,transparent 100%)", pointerEvents: "none" }} />
-          </div>
-
-          {/* Equalizer bars — PS3 style */}
-          <div style={{ display: "flex", gap: 3, alignItems: "flex-end", height: 36, width: 220 }}>
-            {Array.from({ length: 28 }, (_, i) => {
-              const h = player.isPlaying ? `${10 + Math.abs(Math.sin(Date.now() / 250 + i * 0.8)) * 90}%` : "8%";
-              return <div key={i} style={{ flex: 1, background: `linear-gradient(180deg,${LBLUE} 0%,${BLUE} 100%)`, minHeight: 3, height: h, opacity: 0.7 + (i % 3) * 0.1, transition: "height 0.1s ease", borderRadius: "1px 1px 0 0" }} />;
-            })}
-          </div>
         </div>
 
-        {/* RIGHT: Track info + controls */}
-        <div className="flex-1 flex flex-col justify-center px-10 gap-6" style={{ minWidth: 0, background: "rgba(4,4,14,0.4)" }}>
+        {/* Main content area */}
+        <div className="flex-1 flex overflow-hidden" style={{ minHeight: 0 }}>
 
-          {/* Track info — XP info panel style */}
-          <div style={{ border: "1px solid rgba(60,100,200,0.25)", borderTop: `3px solid ${BLUE}`, background: "rgba(8,8,24,0.8)", padding: "16px 20px", boxShadow: "inset 0 0 20px rgba(0,0,0,0.4)" }}>
-            <div style={{ fontSize: 11, color: LBLUE, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 8 }}>Now Playing</div>
-            <div style={{ fontSize: 24, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 4, textShadow: "0 0 20px rgba(80,140,255,0.3)" }}>{track.name}</div>
-            <div style={{ fontSize: 14, color: LBLUE, marginBottom: 3 }}>{project.artist || "Unknown Artist"}</div>
-            <div style={{ fontSize: 11, color: DIM }}>{project.isSingle ? "Single" : project.name}</div>
-            {/* Like button */}
-            {toggleLike && (
-              <button onClick={() => toggleLike(project.id, track.id)} style={{ ...xpBtn(liked), marginTop: 12, padding: "4px 14px", borderRadius: 3, fontSize: 11, gap: 4, display: "flex", alignItems: "center" }}>
-                <Heart size={12} fill={liked ? "currentColor" : "none"} strokeWidth={liked ? 0 : 1.5} />
-                {liked ? "Liked" : "Like"}
-              </button>
-            )}
-          </div>
-
-          {/* Progress — XP progress bar with PS3 glow */}
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: DIM, marginBottom: 6, fontVariantNumeric: "tabular-nums" }}>
-              <span style={{ color: LBLUE }}>{fmt(player.currentTime)}</span>
-              <span>{fmt(player.duration)}</span>
-            </div>
-            <div style={{ height: 18, background: "rgba(4,6,20,0.9)", border: "1px solid rgba(60,100,200,0.25)", borderTop: "1px solid rgba(40,80,180,0.4)", boxShadow: "inset 0 1px 4px rgba(0,0,0,0.5)", cursor: "pointer", position: "relative", borderRadius: 2 }}
-              onClick={e => { const r = e.currentTarget.getBoundingClientRect(); onSeek(((e.clientX - r.left) / r.width) * player.duration); }}>
-              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${progress * 100}%`, background: `linear-gradient(180deg,${LBLUE} 0%,${BLUE} 50%,rgba(10,50,160,0.9) 100%)`, boxShadow: `0 0 8px ${BLUE}`, transition: "width 0.1s linear", borderRadius: 2 }}>
-                <div style={{ position: "absolute", inset: 0, top: 0, height: "50%", background: "rgba(255,255,255,0.2)", borderRadius: "2px 2px 0 0" }} />
-                <div style={{ position: "absolute", right: 0, top: "50%", transform: "translateY(-50%)", width: 8, height: 14, background: "rgba(255,255,255,0.9)", borderRadius: 1 }} />
+          {/* LEFT: Album art + EQ */}
+          <div className="flex flex-col items-center justify-center shrink-0 gap-5 px-8"
+            style={{ width: 320, borderRight: "1px solid #b7c6de", background: "linear-gradient(180deg,#eef3fc 0%,#dbe6f6 100%)" }}>
+            {/* Album art with silver inset frame */}
+            <div style={{
+              width: 224, height: 224, position: "relative",
+              border: "1px solid #7f9db0", borderTopColor: "#56728a", borderLeftColor: "#56728a",
+              background: "#fff", padding: 4,
+              animation: "xpGlossPulse 3.5s ease-in-out infinite",
+              overflow: "hidden", borderRadius: 3,
+            }}>
+              <div style={{ width: "100%", height: "100%", overflow: "hidden", position: "relative" }}>
+                {hasCover
+                  ? <img src={project.coverDataUrl!} alt={project.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#e6ecf6" }}>
+                      <Music size={72} style={{ color: "#7f9ac7" }} />
+                    </div>}
+                <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "40%", background: "linear-gradient(180deg,rgba(255,255,255,0.22) 0%,transparent 100%)", pointerEvents: "none" }} />
               </div>
             </div>
+
+            {/* Equalizer bars — WMP style */}
+            <div style={{ display: "flex", gap: 3, alignItems: "flex-end", height: 40, width: 224, padding: 4, background: "linear-gradient(180deg,#0a1a3a,#05122c)", border: "1px solid #56728a", borderRadius: 2, boxShadow: "inset 0 0 8px rgba(0,0,0,0.6)" }}>
+              {Array.from({ length: 28 }, (_, i) => {
+                const h = player.isPlaying ? `${10 + Math.abs(Math.sin(Date.now() / 250 + i * 0.8)) * 90}%` : "8%";
+                return <div key={i} style={{ flex: 1, background: "linear-gradient(180deg,#7ef0ff 0%,#2c5fb8 100%)", minHeight: 3, height: h, opacity: 0.85, transition: "height 0.1s ease", borderRadius: "1px 1px 0 0", boxShadow: "0 0 4px rgba(126,240,255,0.5)" }} />;
+              })}
+            </div>
           </div>
 
-          {/* Controls */}
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <button onClick={onShuffle} style={{ ...xpBtn(player.shuffle), padding: "6px 14px", borderRadius: 3, fontSize: 11, gap: 5, display: "flex", alignItems: "center" }}>
-              <Shuffle size={13} /><span>Shuffle</span>
-            </button>
-            <button onClick={onPrev} disabled={player.queuePos === 0 && !player.shuffle} style={{ ...xpBtn(), padding: "8px 18px", borderRadius: 3, fontSize: 11, gap: 5, display: "flex", alignItems: "center", opacity: player.queuePos === 0 && !player.shuffle ? 0.35 : 1 }}>
-              <SkipBack size={16} fill="currentColor" strokeWidth={0} />
-            </button>
-            <button onClick={onTogglePlay} style={{ ...xpBtn(true), padding: "10px 24px", borderRadius: 4, fontSize: 13, gap: 6, display: "flex", alignItems: "center", boxShadow: `inset 0 1px 0 rgba(255,255,255,0.25), 0 0 20px rgba(26,108,216,0.4), 0 2px 6px rgba(0,0,0,0.6)` }}>
-              {player.isPlaying ? <Pause size={20} fill="currentColor" strokeWidth={0} /> : <Play size={20} fill="currentColor" strokeWidth={0} />}
-            </button>
-            <button onClick={onNext} style={{ ...xpBtn(), padding: "8px 18px", borderRadius: 3, display: "flex", alignItems: "center" }}>
-              <SkipForward size={16} fill="currentColor" strokeWidth={0} />
-            </button>
-          </div>
+          {/* RIGHT: Track info + controls */}
+          <div className="flex-1 flex flex-col justify-center px-10 gap-6" style={{ minWidth: 0, background: "linear-gradient(180deg,#f7f9fd 0%,#eaeff8 100%)" }}>
 
-          {/* Volume */}
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <button onClick={() => onVolume(player.volume === 0 ? 0.5 : 0)} style={{ color: DIM, background: "transparent", border: "none", cursor: "pointer" }}>
-              {player.volume === 0 ? <VolumeX size={16} /> : <Volume2 size={16} />}
-            </button>
-            <input type="range" min={0} max={1} step={0.01} value={player.volume} onChange={e => onVolume(Number(e.target.value))} style={{ flex: 1, accentColor: BLUE, cursor: "pointer" }} />
-            <span style={{ fontSize: 11, color: DIM, minWidth: 32, fontVariantNumeric: "tabular-nums" }}>{Math.round(player.volume * 100)}%</span>
+            {/* Track info — XP info panel style */}
+            <div style={{ border: "1px solid #9db4d9", borderTop: `3px solid ${BLUE}`, background: "linear-gradient(180deg,#ffffff 0%,#eef3fc 100%)", padding: "16px 20px", boxShadow: "inset 0 1px 0 #fff, 0 2px 6px rgba(20,50,110,0.15)", borderRadius: 3 }}>
+              <div style={{ fontSize: 11, color: LBLUE, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8, fontWeight: 700 }}>Now Playing</div>
+              <div style={{ fontSize: 24, fontWeight: 700, color: "#0b1220", lineHeight: 1.2, marginBottom: 4 }}>{track.name}</div>
+              <div style={{ fontSize: 14, color: "#1a4fb0", marginBottom: 3, fontWeight: 600 }}>{project.artist || "Unknown Artist"}</div>
+              <div style={{ fontSize: 11, color: "#5a6b85" }}>{project.isSingle ? "Single" : project.name}</div>
+              {/* Like button */}
+              {toggleLike && (
+                <button onClick={() => toggleLike(project.id, track.id)} style={{ ...xpBtn(liked), marginTop: 12, padding: "5px 14px", borderRadius: 3, fontSize: 11, gap: 4, display: "flex", alignItems: "center" }}>
+                  <Heart size={12} fill={liked ? "currentColor" : "none"} strokeWidth={liked ? 0 : 1.5} />
+                  {liked ? "Liked" : "Like"}
+                </button>
+              )}
+            </div>
+
+            {/* Progress — XP sunken groove */}
+            <div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#5a6b85", marginBottom: 6, fontVariantNumeric: "tabular-nums" }}>
+                <span style={{ color: "#1a4fb0", fontWeight: 700 }}>{fmt(player.currentTime)}</span>
+                <span>{fmt(player.duration)}</span>
+              </div>
+              <div style={{ height: 18, background: "#ffffff", border: "1px solid #7f9db0", borderTopColor: "#56728a", borderLeftColor: "#56728a", boxShadow: "inset 1px 1px 3px rgba(0,0,0,0.18)", cursor: "pointer", position: "relative", borderRadius: 2, overflow: "hidden" }}
+                onClick={e => { const r = e.currentTarget.getBoundingClientRect(); onSeek(((e.clientX - r.left) / r.width) * player.duration); }}>
+                <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${progress * 100}%`, background: "linear-gradient(180deg,#bcdcff 0%,#4a8bef 45%,#2c5fb8 55%,#1f4fa4 100%)", transition: "width 0.1s linear" }}>
+                  <div style={{ position: "absolute", inset: 0, top: 0, height: "45%", background: "rgba(255,255,255,0.4)" }} />
+                </div>
+              </div>
+            </div>
+
+            {/* Controls */}
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <button onClick={onShuffle} style={{ ...xpBtn(player.shuffle), padding: "6px 14px", borderRadius: 3, fontSize: 11, gap: 5, display: "flex", alignItems: "center" }}>
+                <Shuffle size={13} /><span>Shuffle</span>
+              </button>
+              <button onClick={onPrev} disabled={player.queuePos === 0 && !player.shuffle} style={{ ...xpBtn(), padding: "8px 18px", borderRadius: 3, fontSize: 11, gap: 5, display: "flex", alignItems: "center", opacity: player.queuePos === 0 && !player.shuffle ? 0.4 : 1 }}>
+                <SkipBack size={16} fill="currentColor" strokeWidth={0} />
+              </button>
+              <button onClick={onTogglePlay} style={{ ...xpBtn(true), padding: "10px 24px", borderRadius: 4, fontSize: 13, gap: 6, display: "flex", alignItems: "center" }}>
+                {player.isPlaying ? <Pause size={20} fill="currentColor" strokeWidth={0} /> : <Play size={20} fill="currentColor" strokeWidth={0} />}
+              </button>
+              <button onClick={onNext} style={{ ...xpBtn(), padding: "8px 18px", borderRadius: 3, display: "flex", alignItems: "center" }}>
+                <SkipForward size={16} fill="currentColor" strokeWidth={0} />
+              </button>
+            </div>
+
+            {/* Volume */}
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <button onClick={() => onVolume(player.volume === 0 ? 0.5 : 0)} style={{ color: "#3a4d6e", background: "transparent", border: "none", cursor: "pointer" }}>
+                {player.volume === 0 ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              </button>
+              <input type="range" min={0} max={1} step={0.01} value={player.volume} onChange={e => onVolume(Number(e.target.value))} style={{ flex: 1, accentColor: BLUE, cursor: "pointer" }} />
+              <span style={{ fontSize: 11, color: "#3a4d6e", minWidth: 32, fontVariantNumeric: "tabular-nums" }}>{Math.round(player.volume * 100)}%</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* XP status bar */}
-      <div className="shrink-0 flex items-center gap-6 px-4 relative z-10"
-        style={{ height: 22, background: "rgba(6,8,22,0.98)", borderTop: "1px solid rgba(60,100,200,0.2)" }}>
-        {[
-          player.isPlaying ? "▶ Playing" : "⏸ Paused",
-          `Vol: ${Math.round(player.volume * 100)}%`,
-          player.shuffle ? "Shuffle: On" : "Shuffle: Off",
-          `Queue: ${player.queue.length}`,
-        ].map((s, i, arr) => (
-          <span key={i} style={{ fontSize: 10, color: DIM, paddingRight: i < arr.length - 1 ? 12 : 0, borderRight: i < arr.length - 1 ? "1px solid rgba(60,100,200,0.2)" : "none", marginRight: i < arr.length - 1 ? 12 : 0 }}>{s}</span>
-        ))}
+        {/* XP status bar */}
+        <div className="shrink-0 flex items-center gap-6 px-4"
+          style={{ height: 22, background: "linear-gradient(180deg,#e4ebf6 0%,#d2dbe8 100%)", borderTop: "1px solid #ffffff", borderRadius: "0 0 5px 5px" }}>
+          {[
+            player.isPlaying ? "\u25B6 Playing" : "\u2759\u2759 Paused",
+            `Vol: ${Math.round(player.volume * 100)}%`,
+            player.shuffle ? "Shuffle: On" : "Shuffle: Off",
+            `Queue: ${player.queue.length}`,
+          ].map((s, i, arr) => (
+            <span key={i} style={{ fontSize: 10, color: "#3a4d6e", paddingRight: i < arr.length - 1 ? 12 : 0, borderRight: i < arr.length - 1 ? "1px solid #b7c6de" : "none", marginRight: i < arr.length - 1 ? 12 : 0 }}>{s}</span>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -6432,27 +6379,33 @@ function NextUpPanel({ queue, queuePos, projects, onClose, onPlayAt, onRemove, l
   };
 
   const currentResolved = current ? resolveItem(current) : null;
+  const isClassic = layoutTheme === "classic";
 
   return (
     <div
       className="absolute right-0 top-0 bottom-0 z-50 flex flex-col border-l border-border shadow-2xl"
-      style={{ width: 320, background: "var(--popover)", backdropFilter: "blur(40px)", WebkitBackdropFilter: "blur(40px)" }}
+      style={
+        isClassic
+          ? { width: 320, background: "linear-gradient(180deg,#f4f7fc 0%,#e2e9f4 100%)", borderLeft: "1px solid #7f9fd0" }
+          : { width: 320, background: "var(--popover)", backdropFilter: "blur(40px)", WebkitBackdropFilter: "blur(40px)" }
+      }
     >
       {/* Header */}
       <div
-        className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0"
+        className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0 relative"
         style={
           layoutTheme === "modern" ? { background: "rgba(255,255,255,0.04)", backdropFilter: "blur(16px)" }
-          : layoutTheme === "classic" ? { background: "linear-gradient(180deg, color-mix(in srgb,var(--popover) 60%,#fff) 0%, var(--popover) 100%)" }
+          : isClassic ? { background: "linear-gradient(180deg,#5a9bf0 0%,#2f74dc 10%,#2360c8 52%,#1a4fb0 100%)", borderBottom: "1px solid #10358a" }
           : layoutTheme === "unique" ? { borderBottom: "2px solid var(--primary)", background: "rgba(0,0,0,0.95)" }
           : {}
         }
       >
-        <div>
-          <h3 className="text-sm font-bold">Next Up</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">{upNext.length} song{upNext.length !== 1 ? "s" : ""} in queue</p>
+        {isClassic && <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "45%", background: "linear-gradient(180deg,rgba(255,255,255,0.35),rgba(255,255,255,0.03))", pointerEvents: "none" }} />}
+        <div className="relative">
+          <h3 className="text-sm font-bold" style={isClassic ? { color: "#fff", textShadow: "0 1px 1px rgba(0,20,60,0.5)" } : undefined}>Next Up</h3>
+          <p className="text-xs text-muted-foreground mt-0.5" style={isClassic ? { color: "rgba(255,255,255,0.85)" } : undefined}>{upNext.length} song{upNext.length !== 1 ? "s" : ""} in queue</p>
         </div>
-        <button onClick={onClose} className="p-1.5 rounded-md hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
+        <button onClick={onClose} className="p-1.5 rounded-md hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors relative" style={isClassic ? { color: "#fff" } : undefined}>
           <X size={16} />
         </button>
       </div>
@@ -6770,25 +6723,23 @@ function PlayerBarModern({ project, track, player, onTogglePlay, onSeek, onVolum
 // ── Classic player bar: Windows XP + PS3 XMB style ───────────────────────
 function PlayerBarClassic({ project, track, player, onTogglePlay, onSeek, onVolume, onPrev, onNext, onShuffle, onExpand, onToggleNextUp, showNextUp, nav }: PlayerBarProps) {
   const progress = player.duration > 0 ? player.currentTime / player.duration : 0;
-  const BLUE = "#1a6cd8", LBLUE = "#4a9aff", DIM = "rgba(140,170,220,0.6)";
+  const LCD = "#7ef0ff"; // cyan LCD text
 
-  const XBtn = ({ onClick, children, active, disabled }: { onClick?:()=>void; children:React.ReactNode; active?:boolean; disabled?:boolean }) => (
+  // Silver Luna beveled button (Web 2.0 / WMP style)
+  const XBtn = ({ onClick, children, active, disabled, big }: { onClick?:()=>void; children:React.ReactNode; active?:boolean; disabled?:boolean; big?:boolean }) => (
     <button onClick={onClick} disabled={disabled} style={{
-      padding: "4px 10px", height: 24, minWidth: 28,
-      background: active
-        ? `linear-gradient(180deg,#4a9ef0 0%,#1a6cd8 45%,#1050b0 100%)`
-        : "linear-gradient(180deg,#22244a 0%,#14162e 100%)",
-      border: `1px solid ${active ? "#0a4090" : "rgba(60,100,200,0.3)"}`,
+      padding: 0, height: big ? 30 : 26, minWidth: big ? 38 : 30,
+      background: active || big
+        ? "linear-gradient(180deg,#eaf3ff 0%,#9cc4f5 8%,#4a8bef 50%,#2c5fb8 51%,#1f4fa4 92%,#3f79d8 100%)"
+        : "linear-gradient(180deg,#ffffff 0%,#e6ebf3 45%,#d0d7e2 51%,#c2cbd9 100%)",
+      border: `1px solid ${active || big ? "#1a4a9e" : "#8a97ac"}`,
       borderRadius: 3,
-      boxShadow: active
-        ? "inset 0 1px 0 rgba(255,255,255,0.3), 0 0 8px rgba(26,108,216,0.4)"
-        : "inset 0 1px 0 rgba(255,255,255,0.06)",
-      color: active ? "#fff" : "rgba(180,200,240,0.8)",
+      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(20,40,90,0.3)",
+      color: active || big ? "#fff" : "#28406a",
       cursor: disabled ? "default" : "pointer",
       display: "flex", alignItems: "center", justifyContent: "center",
-      opacity: disabled ? 0.3 : 1,
-      fontFamily: "'Segoe UI',Tahoma,sans-serif", fontSize: 10,
-      transition: "all 0.12s ease",
+      opacity: disabled ? 0.4 : 1,
+      transition: "all 0.1s ease",
     }}>
       {children}
     </button>
@@ -6796,58 +6747,61 @@ function PlayerBarClassic({ project, track, player, onTogglePlay, onSeek, onVolu
 
   return (
     <div style={{
-      background: "linear-gradient(180deg,#0e0e28 0%,#080818 100%)",
-      borderTop: `2px solid ${BLUE}`,
-      boxShadow: `0 -4px 20px rgba(26,108,216,0.15)`,
-      fontFamily: "'Segoe UI',Tahoma,system-ui,sans-serif",
-      position: "relative", overflow: "hidden",
+      background: "linear-gradient(180deg,#f4f7fc 0%,#dce3ee 48%,#cbd5e4 100%)",
+      borderTop: "1px solid #ffffff",
+      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.9), 0 -2px 8px rgba(20,50,110,0.18)",
+      fontFamily: "Tahoma,'Segoe UI',Verdana,sans-serif",
+      position: "relative",
     }}>
-      {/* XP Luna accent line at top */}
-      <div style={{ height: 1, background: `linear-gradient(90deg,transparent 0%,${LBLUE} 30%,${LBLUE} 70%,transparent 100%)`, opacity: 0.6 }} />
+      {/* Luna accent strip */}
+      <div style={{ height: 3, background: "linear-gradient(90deg,#2c5fb8 0%,#5a9bf0 50%,#2c5fb8 100%)" }} />
 
-      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 10px" }}>
-        {/* Album art with XP inset frame */}
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px" }}>
+        {/* Album art with silver inset frame */}
         <div style={{
-          width: 44, height: 44, flexShrink: 0,
-          border: "2px solid rgba(60,100,200,0.35)",
-          borderTop: `2px solid ${LBLUE}`,
-          overflow: "hidden", cursor: "pointer",
-          boxShadow: `0 0 10px rgba(26,108,216,0.25), inset 0 1px 0 rgba(255,255,255,0.1)`,
+          width: 46, height: 46, flexShrink: 0,
+          border: "1px solid #7f9db0", borderTopColor: "#56728a", borderLeftColor: "#56728a",
+          background: "#fff", overflow: "hidden", cursor: "pointer",
+          boxShadow: "inset 1px 1px 2px rgba(0,0,0,0.2), 0 1px 2px rgba(255,255,255,0.7)",
         }} onClick={() => nav(`/project/${project.id}`)}>
           {project.coverDataUrl
             ? <img src={project.coverDataUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#0a0c24" }}><Music size={16} style={{ color: LBLUE, opacity: 0.5 }} /></div>}
+            : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#e6ecf6" }}><Music size={16} style={{ color: "#7f9ac7" }} /></div>}
         </div>
 
-        {/* Track info panel — PS3 XMB style */}
-        <div style={{ minWidth: 0, flex: "0 0 180px", cursor: "pointer", padding: "3px 8px", background: "rgba(4,6,22,0.7)", border: "1px solid rgba(60,100,200,0.15)", borderTop: `1px solid rgba(80,130,255,0.25)` }}
+        {/* LCD track display — classic WMP/WinAMP readout */}
+        <div style={{
+          minWidth: 0, flex: "0 0 190px", cursor: "pointer", padding: "5px 9px",
+          background: "linear-gradient(180deg,#0a1a3a 0%,#05122c 100%)",
+          border: "1px solid #56728a", borderTopColor: "#2a3a55",
+          borderRadius: 2, boxShadow: "inset 0 0 6px rgba(0,0,0,0.6)",
+          fontFamily: "'Lucida Console','Courier New',monospace",
+        }}
           onClick={() => nav(`/project/${project.id}`)}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#e8eaf0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{track.name}</div>
-          <div style={{ fontSize: 10, color: LBLUE, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", letterSpacing: "0.03em" }}>{project.artist || "Unknown"}</div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: LCD, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textShadow: `0 0 6px ${LCD}` }}>{track.name}</div>
+          <div style={{ fontSize: 9, color: "rgba(126,240,255,0.7)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", letterSpacing: "0.04em" }}>{project.artist || "Unknown"}</div>
         </div>
 
-        {/* Progress */}
+        {/* Progress — sunken groove with glossy Luna fill */}
         <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 3, minWidth: 0 }}>
           <div style={{
-            height: 14, background: "rgba(4,6,20,0.9)",
-            border: "1px solid rgba(60,100,200,0.2)", borderTop: "1px solid rgba(40,80,180,0.4)",
-            boxShadow: "inset 1px 1px 3px rgba(0,0,0,0.4)",
-            cursor: "pointer", position: "relative",
+            height: 15, background: "#ffffff",
+            border: "1px solid #7f9db0", borderTopColor: "#56728a", borderLeftColor: "#56728a",
+            borderRadius: 2, boxShadow: "inset 1px 1px 2px rgba(0,0,0,0.18)",
+            cursor: "pointer", position: "relative", overflow: "hidden",
           }} onClick={e => { const r = e.currentTarget.getBoundingClientRect(); onSeek(((e.clientX - r.left) / r.width) * player.duration); }}>
             <div style={{
               position: "absolute", left: 0, top: 0, bottom: 0,
               width: `${progress * 100}%`,
-              background: `linear-gradient(180deg,${LBLUE} 0%,${BLUE} 55%,rgba(10,50,160,0.9) 100%)`,
-              boxShadow: `0 0 6px ${BLUE}`,
+              background: "linear-gradient(180deg,#bcdcff 0%,#4a8bef 45%,#2c5fb8 55%,#1f4fa4 100%)",
               transition: "width 0.1s linear",
             }}>
-              <div style={{ position: "absolute", inset: 0, top: 0, height: "50%", background: "rgba(255,255,255,0.18)" }} />
-              <div style={{ position: "absolute", right: 0, top: "50%", transform: "translateY(-50%)", width: 4, height: 10, background: "rgba(255,255,255,0.9)" }} />
+              <div style={{ position: "absolute", inset: 0, top: 0, height: "45%", background: "rgba(255,255,255,0.4)" }} />
             </div>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, letterSpacing: "0.06em", fontVariantNumeric: "tabular-nums" }}>
-            <span style={{ color: LBLUE }}>{fmt(player.currentTime)}</span>
-            <span style={{ color: DIM }}>{fmt(player.duration)}</span>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, letterSpacing: "0.04em", fontVariantNumeric: "tabular-nums" }}>
+            <span style={{ color: "#1a4fb0", fontWeight: 700 }}>{fmt(player.currentTime)}</span>
+            <span style={{ color: "#5a6b85" }}>{fmt(player.duration)}</span>
           </div>
         </div>
 
@@ -6855,8 +6809,8 @@ function PlayerBarClassic({ project, track, player, onTogglePlay, onSeek, onVolu
         <div style={{ display: "flex", gap: 3, alignItems: "center", flexShrink: 0 }}>
           <XBtn onClick={onShuffle} active={player.shuffle}><Shuffle size={12} /></XBtn>
           <XBtn onClick={onPrev} disabled={player.queuePos === 0 && !player.shuffle}><SkipBack size={14} fill="currentColor" strokeWidth={0} /></XBtn>
-          <XBtn onClick={onTogglePlay} active>
-            {player.isPlaying ? <Pause size={16} fill="currentColor" strokeWidth={0} /> : <Play size={16} fill="currentColor" strokeWidth={0} />}
+          <XBtn onClick={onTogglePlay} big>
+            {player.isPlaying ? <Pause size={17} fill="currentColor" strokeWidth={0} /> : <Play size={17} fill="currentColor" strokeWidth={0} />}
           </XBtn>
           <XBtn onClick={onNext}><SkipForward size={14} fill="currentColor" strokeWidth={0} /></XBtn>
           {onToggleNextUp && <XBtn onClick={onToggleNextUp} active={showNextUp}><ListMusic size={12} /></XBtn>}
@@ -6864,17 +6818,21 @@ function PlayerBarClassic({ project, track, player, onTogglePlay, onSeek, onVolu
         </div>
 
         {/* Volume */}
-        <div style={{ display: "flex", alignItems: "center", gap: 5, flexShrink: 0, borderLeft: "1px solid rgba(60,100,200,0.18)", paddingLeft: 8 }}>
-          <Volume2 size={12} style={{ color: DIM }} />
-          <input type="range" min={0} max={1} step={0.01} value={player.volume} onChange={e => onVolume(Number(e.target.value))} style={{ width: 56, accentColor: BLUE, cursor: "pointer" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 5, flexShrink: 0, borderLeft: "1px solid #a9c2e8", paddingLeft: 8 }}>
+          <Volume2 size={13} style={{ color: "#5a6b85" }} />
+          <input type="range" min={0} max={1} step={0.01} value={player.volume} onChange={e => onVolume(Number(e.target.value))} style={{ width: 56, accentColor: "#2c5fb8", cursor: "pointer" }} />
         </div>
       </div>
 
-      {/* PS3-style status bar */}
-      <div style={{ display: "flex", gap: 12, padding: "1px 10px 3px", fontSize: 8, color: DIM, letterSpacing: "0.12em", borderTop: "1px solid rgba(60,100,200,0.08)" }}>
-        <span style={{ color: player.isPlaying ? LBLUE : DIM }}>{player.isPlaying ? "▶ PLAYING" : "⏸ PAUSED"}</span>
-        <span>QUEUE: {player.queue.length}</span>
-        <span>{player.shuffle ? "SHUFFLE ON" : "SHUFFLE OFF"}</span>
+      {/* XP status strip */}
+      <div style={{ display: "flex", gap: 0, padding: "2px 10px", fontSize: 9, color: "#3a4d6e", letterSpacing: "0.06em", background: "linear-gradient(180deg,#e4ebf6 0%,#d2dbe8 100%)", borderTop: "1px solid #ffffff" }}>
+        {[
+          player.isPlaying ? "\u25B6 Playing" : "\u2759\u2759 Paused",
+          `Queue: ${player.queue.length}`,
+          player.shuffle ? "Shuffle: On" : "Shuffle: Off",
+        ].map((s, i, arr) => (
+          <span key={i} style={{ paddingRight: i < arr.length - 1 ? 10 : 0, marginRight: i < arr.length - 1 ? 10 : 0, borderRight: i < arr.length - 1 ? "1px solid #b7c6de" : "none", color: i === 0 && player.isPlaying ? "#1a4fb0" : undefined, fontWeight: i === 0 ? 700 : 400 }}>{s}</span>
+        ))}
       </div>
     </div>
   );
